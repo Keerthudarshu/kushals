@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kushal's - Premium Indian Jewelry | 92.5 Sterling Silver</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "sans-serif"],
+                    serif: ["Playfair Display", "serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <style>
+        :root {
+            --background: hsl(0 0% 100%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(38 92% 50%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222.2 84% 4.9%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(158 64% 52%);
+            --accent-foreground: hsl(210 40% 98%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(222.2 84% 4.9%);
+            --radius: 0.5rem;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(33 100% 50%) 100%);
+        }
+        
+        .product-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .trust-badge {
+            background: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(210 40% 96%) 100%);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-background text-foreground">
+
+    <!-- @COMPONENT: TopBar -->
+    <div class="bg-primary text-primary-foreground text-sm py-2">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span>Free Shipping Anywhere in India for orders above Rs 499</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hover:underline flex items-center">
+                    <i class="fas fa-map-marker-alt mr-1"></i>
+                    Locate Stores
+                </a>
+                <a href="#" class="hover:underline flex items-center">
+                    <i class="fas fa-undo mr-1"></i>
+                    Returns Center
+                </a>
+                <span class="flex items-center">
+                    <strong>100 Stores</strong> In India
+                </span>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: TopBar -->
+
+    <!-- @COMPONENT: Header -->
+    <header class="bg-background border-b border-border sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-8">
+                    <h1 class="text-2xl font-bold font-serif text-primary">Kushal's</h1>
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="#" class="text-foreground hover:text-primary transition-colors">Home</a>
+                        <div class="relative group">
+                            <button class="text-foreground hover:text-primary transition-colors flex items-center">
+                                Categories
+                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <!-- Category dropdown would be implemented in React -->
+                        </div>
+                        <a href="#" class="text-foreground hover:text-primary transition-colors">Collections</a>
+                        <a href="#" class="text-foreground hover:text-primary transition-colors">About</a>
+                    </nav>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center bg-muted rounded-lg px-3 py-2">
+                        <i class="fas fa-search text-muted-foreground mr-2"></i>
+                        <input type="text" placeholder="Search jewelry..." class="bg-transparent outline-none text-sm w-64" data-implementation="Connect to search functionality">
+                    </div>
+                    <button class="text-foreground hover:text-primary transition-colors relative" data-event="click:toggleWishlist">
+                        <i class="far fa-heart text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-accent text-accent-foreground text-xs rounded-full w-5 h-5 flex items-center justify-center" data-bind="wishlistCount">3</span>
+                    </button>
+                    <button class="text-foreground hover:text-primary transition-colors" data-event="click:toggleAccount">
+                        <i class="far fa-user text-xl"></i>
+                    </button>
+                    <button class="text-foreground hover:text-primary transition-colors relative" data-event="click:toggleCart">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-accent text-accent-foreground text-xs rounded-full w-5 h-5 flex items-center justify-center" data-bind="cartCount">2</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: HeroSlider -->
+    <section class="relative h-96 md:h-[500px] overflow-hidden">
+        <!-- Hero slide 1 - Traditional Indian jewelry setup with warm lighting -->
+        <div class="absolute inset-0 hero-gradient flex items-center justify-center">
+            <div class="container mx-auto px-4 text-center text-primary-foreground">
+                <h2 class="text-4xl md:text-6xl font-bold font-serif mb-4">Elevated Everyday</h2>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Transform Your Daily Looks with Premium Sterling Silver Jewelry</p>
+                <button class="bg-background text-primary px-8 py-3 rounded-lg font-semibold hover:bg-secondary transition-colors" data-event="click:shopNow">
+                    Explore Collection
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSlider -->
+
+    <!-- @COMPONENT: TrustIndicators -->
+    <section class="py-8 bg-muted">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="trust-badge rounded-lg p-6 text-center">
+                    <div class="text-3xl text-primary mb-3">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">20 Lakh+ Happy Customers</h3>
+                    <p class="text-muted-foreground text-sm">We're India's largest fashion & silver jewelry brand</p>
+                </div>
+                <div class="trust-badge rounded-lg p-6 text-center">
+                    <div class="text-3xl text-primary mb-3">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">BIS Hallmark Certified</h3>
+                    <p class="text-muted-foreground text-sm">Trust in the purity of our 92.5 Silver jewelry</p>
+                </div>
+                <div class="trust-badge rounded-lg p-6 text-center">
+                    <div class="text-3xl text-primary mb-3">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">15 Day Free Returns</h3>
+                    <p class="text-muted-foreground text-sm">Shop confidently with hassle-free returns</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: TrustIndicators -->
+
+    <!-- @COMPONENT: CategoryShowcase -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold font-serif text-center mb-12">Shop by Category</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Close-up of elegant silver necklaces displayed on velvet -->
+                <div class="category-card rounded-lg overflow-hidden cursor-pointer" data-event="click:navigateToCategory" data-category="necklaces">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Necklaces Collection" class="w-full h-48 object-cover">
+                    <div class="p-4 bg-card">
+                        <h3 class="font-semibold text-center">Necklaces</h3>
+                    </div>
+                </div>
+                
+                <!-- Beautiful silver earrings arranged on marble surface -->
+                <div class="category-card rounded-lg overflow-hidden cursor-pointer" data-event="click:navigateToCategory" data-category="earrings">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Earrings Collection" class="w-full h-48 object-cover">
+                    <div class="p-4 bg-card">
+                        <h3 class="font-semibold text-center">Earrings</h3>
+                    </div>
+                </div>
+                
+                <!-- Traditional Indian bangles in gold and silver -->
+                <div class="category-card rounded-lg overflow-hidden cursor-pointer" data-event="click:navigateToCategory" data-category="bangles">
+                    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Bangles Collection" class="w-full h-48 object-cover">
+                    <div class="p-4 bg-card">
+                        <h3 class="font-semibold text-center">Bangles</h3>
+                    </div>
+                </div>
+                
+                <!-- Detailed silver rings with gemstones -->
+                <div class="category-card rounded-lg overflow-hidden cursor-pointer" data-event="click:navigateToCategory" data-category="rings">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Rings Collection" class="w-full h-48 object-cover">
+                    <div class="p-4 bg-card">
+                        <h3 class="font-semibold text-center">Finger Rings</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CategoryShowcase -->
+
+    <!-- @COMPONENT: CollectionHighlights -->
+    <section class="py-16 bg-muted">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold font-serif text-center mb-12">Featured Collections</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-card rounded-lg overflow-hidden">
+                    <!-- Antique Indian jewelry pieces in ornate setting -->
+                    <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Antique Collection" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Antique Collections</h3>
+                        <p class="text-muted-foreground mb-4">Time-worn, lustrous elegance</p>
+                        <button class="text-primary font-semibold hover:underline" data-event="click:exploreCollection" data-collection="antique">
+                            Explore →
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-card rounded-lg overflow-hidden">
+                    <!-- Modern sterling silver jewelry display -->
+                    <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Sterling Silver Collection" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">92.5 Sterling Silver</h3>
+                        <p class="text-muted-foreground mb-4">Ultimate luxury and style</p>
+                        <button class="text-primary font-semibold hover:underline" data-event="click:exploreCollection" data-collection="silver">
+                            Explore →
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-card rounded-lg overflow-hidden">
+                    <!-- Traditional Kundan jewelry with colorful gems -->
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Kundan Collection" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Kundan Jewellery</h3>
+                        <p class="text-muted-foreground mb-4">Traditional, opulent gemstone setting</p>
+                        <button class="text-primary font-semibold hover:underline" data-event="click:exploreCollection" data-collection="kundan">
+                            Explore →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CollectionHighlights -->
+
+    <!-- @COMPONENT: FeaturedProducts -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold font-serif">Featured Products</h2>
+                <div class="flex space-x-4">
+                    <button class="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-semibold" data-active="true">Earrings</button>
+                    <button class="px-4 py-2 text-muted-foreground hover:text-foreground" data-event="click:filterProducts" data-filter="necklaces">Necklaces</button>
+                    <button class="px-4 py-2 text-muted-foreground hover:text-foreground" data-event="click:filterProducts" data-filter="rings">Rings</button>
+                    <button class="px-4 py-2 text-muted-foreground hover:text-foreground" data-event="click:filterProducts" data-filter="bangles">Bangles</button>
+                </div>
+            </div>
+            
+            <!-- @MAP: featuredProducts.map(product => ( -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="product-card bg-card rounded-lg overflow-hidden border border-border">
+                    <div class="relative">
+                        <!-- Elegant silver stud earrings with intricate design -->
+                        <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Silver Earring 140347" class="w-full h-64 object-cover">
+                        <button class="absolute top-3 right-3 bg-background rounded-full p-2 shadow-md hover:bg-muted transition-colors" data-event="click:toggleWishlist" data-product-id="140347">
+                            <i class="far fa-heart text-muted-foreground"></i>
+                        </button>
+                        <div class="absolute bottom-3 left-3 bg-primary text-primary-foreground px-2 py-1 rounded text-xs font-semibold">
+                            92.5 Silver
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2" data-bind="product.name">92.5 Silver Earring 140347</h3>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-lg font-bold text-primary" data-bind="product.price">₹ 1,240</span>
+                            <div class="flex items-center text-sm text-muted-foreground">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <span data-bind="product.rating">4.8</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 bg-primary text-primary-foreground py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors" data-event="click:quickBuy" data-product-id="140347">
+                                Quick Buy
+                            </button>
+                            <button class="px-3 py-2 border border-border rounded-lg hover:bg-muted transition-colors" data-event="click:addToCart" data-product-id="140347">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-card rounded-lg overflow-hidden border border-border">
+                    <div class="relative">
+                        <!-- Traditional silver bangles with oxidized finish -->
+                        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Silver Earring 140470" class="w-full h-64 object-cover">
+                        <button class="absolute top-3 right-3 bg-background rounded-full p-2 shadow-md hover:bg-muted transition-colors" data-event="click:toggleWishlist" data-product-id="140470">
+                            <i class="far fa-heart text-muted-foreground"></i>
+                        </button>
+                        <div class="absolute bottom-3 left-3 bg-primary text-primary-foreground px-2 py-1 rounded text-xs font-semibold">
+                            92.5 Silver
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2" data-bind="product.name">92.5 Silver Earring 140470</h3>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-lg font-bold text-primary" data-bind="product.price">₹ 2,390</span>
+                            <div class="flex items-center text-sm text-muted-foreground">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <span data-bind="product.rating">4.6</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 bg-primary text-primary-foreground py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors" data-event="click:quickBuy" data-product-id="140470">
+                                Quick Buy
+                            </button>
+                            <button class="px-3 py-2 border border-border rounded-lg hover:bg-muted transition-colors" data-event="click:addToCart" data-product-id="140470">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-card rounded-lg overflow-hidden border border-border">
+                    <div class="relative">
+                        <!-- Contemporary silver necklace with pendant -->
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Silver Earring 145004" class="w-full h-64 object-cover">
+                        <button class="absolute top-3 right-3 bg-background rounded-full p-2 shadow-md hover:bg-muted transition-colors" data-event="click:toggleWishlist" data-product-id="145004">
+                            <i class="far fa-heart text-muted-foreground"></i>
+                        </button>
+                        <div class="absolute bottom-3 left-3 bg-primary text-primary-foreground px-2 py-1 rounded text-xs font-semibold">
+                            92.5 Silver
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2" data-bind="product.name">92.5 Silver Earring 145004</h3>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-lg font-bold text-primary" data-bind="product.price">₹ 1,230</span>
+                            <div class="flex items-center text-sm text-muted-foreground">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <span data-bind="product.rating">4.9</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 bg-primary text-primary-foreground py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors" data-event="click:quickBuy" data-product-id="145004">
+                                Quick Buy
+                            </button>
+                            <button class="px-3 py-2 border border-border rounded-lg hover:bg-muted transition-colors" data-event="click:addToCart" data-product-id="145004">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-card rounded-lg overflow-hidden border border-border">
+                    <div class="relative">
+                        <!-- Ornate silver ring with detailed engravings -->
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Silver Earring 145022" class="w-full h-64 object-cover">
+                        <button class="absolute top-3 right-3 bg-background rounded-full p-2 shadow-md hover:bg-muted transition-colors" data-event="click:toggleWishlist" data-product-id="145022">
+                            <i class="far fa-heart text-muted-foreground"></i>
+                        </button>
+                        <div class="absolute bottom-3 left-3 bg-primary text-primary-foreground px-2 py-1 rounded text-xs font-semibold">
+                            92.5 Silver
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2" data-bind="product.name">92.5 Silver Earring 145022</h3>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-lg font-bold text-primary" data-bind="product.price">₹ 3,950</span>
+                            <div class="flex items-center text-sm text-muted-foreground">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <span data-bind="product.rating">4.7</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 bg-primary text-primary-foreground py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors" data-event="click:quickBuy" data-product-id="145022">
+                                Quick Buy
+                            </button>
+                            <button class="px-3 py-2 border border-border rounded-lg hover:bg-muted transition-colors" data-event="click:addToCart" data-product-id="145022">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+            
+            <div class="text-center mt-8">
+                <button class="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors" data-event="click:viewAllProducts">
+                    View All Products
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FeaturedProducts -->
+
+    <!-- @COMPONENT: AppPromotion -->
+    <section class="py-16 hero-gradient">
+        <div class="container mx-auto px-4 text-center text-primary-foreground">
+            <h2 class="text-3xl font-bold font-serif mb-4">Download Kushal's App</h2>
+            <p class="text-lg mb-8 max-w-2xl mx-auto">Get exclusive app-only offers and shop your favorite jewelry on the go</p>
+            <div class="flex justify-center space-x-4">
+                <button class="bg-background text-foreground px-6 py-3 rounded-lg font-semibold hover:bg-secondary transition-colors flex items-center" data-event="click:downloadApp" data-platform="android">
+                    <i class="fab fa-google-play mr-2"></i>
+                    Google Play
+                </button>
+                <button class="bg-background text-foreground px-6 py-3 rounded-lg font-semibold hover:bg-secondary transition-colors flex items-center" data-event="click:downloadApp" data-platform="ios">
+                    <i class="fab fa-apple mr-2"></i>
+                    App Store
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AppPromotion -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-card border-t border-border">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold font-serif text-primary mb-4">Kushal's</h3>
+                    <p class="text-muted-foreground mb-4">India's largest fashion & silver jewelry brand with over 20 lakh satisfied customers.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-muted-foreground hover:text-primary"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-muted-foreground hover:text-primary"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-muted-foreground hover:text-primary"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-muted-foreground hover:text-primary"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-muted-foreground">
+                        <li><a href="#" class="hover:text-primary transition-colors">Necklaces</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Earrings</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Bangles</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Finger Rings</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Bracelets</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Collections</h4>
+                    <ul class="space-y-2 text-muted-foreground">
+                        <li><a href="#" class="hover:text-primary transition-colors">Antique</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Kundan</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Zircon</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Sterling Silver</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Trendy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Customer Service</h4>
+                    <ul class="space-y-2 text-muted-foreground">
+                        <li><a href="#" class="hover:text-primary transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Returns</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Care Instructions</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Store Locator</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-border pt-8 mt-8 text-center text-muted-foreground">
+                <p>&copy; 2024 Kushal's Retail Pvt Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <!-- @COMPONENT: CartSidebar -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" id="cartOverlay" data-state="closed">
+        <div class="fixed right-0 top-0 h-full w-full max-w-md bg-background shadow-lg">
+            <div class="flex items-center justify-between p-4 border-b border-border">
+                <h3 class="text-lg font-semibold">Shopping Cart</h3>
+                <button class="text-muted-foreground hover:text-foreground" data-event="click:closeCart">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-4 space-y-4 max-h-96 overflow-y-auto">
+                <!-- @MAP: cartItems.map(item => ( -->
+                <div class="flex items-center space-x-4" data-mock="true">
+                    <div class="w-16 h-16 bg-muted rounded-lg"></div>
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-sm">92.5 Silver Earring 140347</h4>
+                        <p class="text-muted-foreground text-sm">₹ 1,240</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button class="w-8 h-8 rounded-full border border-border flex items-center justify-center" data-event="click:decreaseQuantity">
+                            <i class="fas fa-minus text-xs"></i>
+                        </button>
+                        <span class="w-8 text-center">1</span>
+                        <button class="w-8 h-8 rounded-full border border-border flex items-center justify-center" data-event="click:increaseQuantity">
+                            <i class="fas fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+            
+            <div class="border-t border-border p-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="font-semibold">Total:</span>
+                    <span class="font-bold text-lg text-primary" data-bind="cartTotal">₹ 3,630</span>
+                </div>
+                <button class="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors" data-event="click:proceedToCheckout">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: CartSidebar -->
+
+    <!-- @COMPONENT: LoginModal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" id="loginModal" data-state="closed">
+        <div class="fixed inset-0 flex items-center justify-center p-4">
+            <div class="bg-background rounded-lg shadow-lg w-full max-w-md">
+                <div class="flex items-center justify-between p-6 border-b border-border">
+                    <h3 class="text-xl font-semibold">Sign In</h3>
+                    <button class="text-muted-foreground hover:text-foreground" data-event="click:closeLogin">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="p-6">
+                    <form class="space-y-4" data-implementation="Connect to authentication system">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email or Phone</label>
+                            <input type="email" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter email or phone number">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Password</label>
+                            <input type="password" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter password">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2">
+                                <span class="text-sm">Remember me</span>
+                            </label>
+                            <a href="#" class="text-sm text-primary hover:underline">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-primary-foreground py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                            Sign In
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <span class="text-muted-foreground">Don't have an account? </span>
+                        <button class="text-primary hover:underline" data-event="click:switchToSignup">Sign up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LoginModal -->
+
+    <!-- Hidden product data for reference -->
+    <script type="application/json" id="productsData" data-mock="true">
+    {
+        "products": [
+            {
+                "id": "140347",
+                "name": "92.5 Silver Earring 140347",
+                "price": 1240,
+                "category": "earrings",
+                "collection": "sterling-silver",
+                "image": "/images/earring-140347.jpg",
+                "rating": 4.8,
+                "reviews": 45,
+                "material": "92.5 Sterling Silver",
+                "weight": "12g",
+                "hallmark": true
+            },
+            {
+                "id": "140470",
+                "name": "92.5 Silver Earring 140470",
+                "price": 2390,
+                "category": "earrings",
+                "collection": "sterling-silver",
+                "image": "/images/earring-140470.jpg",
+                "rating": 4.6,
+                "reviews": 32,
+                "material": "92.5 Sterling Silver",
+                "weight": "18g",
+                "hallmark": true
+            },
+            {
+                "id": "145004",
+                "name": "92.5 Silver Earring 145004",
+                "price": 1230,
+                "category": "earrings",
+                "collection": "sterling-silver",
+                "image": "/images/earring-145004.jpg",
+                "rating": 4.9,
+                "reviews": 67,
+                "material": "92.5 Sterling Silver",
+                "weight": "10g",
+                "hallmark": true
+            },
+            {
+                "id": "145022",
+                "name": "92.5 Silver Earring 145022",
+                "price": 3950,
+                "category": "earrings",
+                "collection": "sterling-silver",
+                "image": "/images/earring-145022.jpg",
+                "rating": 4.7,
+                "reviews": 28,
+                "material": "92.5 Sterling Silver",
+                "weight": "25g",
+                "hallmark": true
+            },
+            {
+                "id": "147824",
+                "name": "92.5 Silver Necklace 147824",
+                "price": 16800,
+                "category": "necklaces",
+                "collection": "sterling-silver",
+                "image": "/images/necklace-147824.jpg",
+                "rating": 4.8,
+                "reviews": 15,
+                "material": "92.5 Sterling Silver",
+                "weight": "85g",
+                "hallmark": true
+            }
+        ]
+    }
+    </script>
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Basic interactive functionality for demo purposes
+            
+            // Cart toggle
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('[data-event*="toggleCart"]')) {
+                    const overlay = document.getElementById('cartOverlay');
+                    overlay.classList.toggle('hidden');
+                }
+                
+                if (e.target.closest('[data-event*="closeCart"]')) {
+                    const overlay = document.getElementById('cartOverlay');
+                    overlay.classList.add('hidden');
+                }
+                
+                // Login modal
+                if (e.target.closest('[data-event*="toggleAccount"]')) {
+                    const modal = document.getElementById('loginModal');
+                    modal.classList.toggle('hidden');
+                }
+                
+                if (e.target.closest('[data-event*="closeLogin"]')) {
+                    const modal = document.getElementById('loginModal');
+                    modal.classList.add('hidden');
+                }
+                
+                // Wishlist toggle
+                if (e.target.closest('[data-event*="toggleWishlist"]')) {
+                    const icon = e.target.closest('button').querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                    }
+                }
+            });
+            
+            // Close modals when clicking outside
+            document.addEventListener('click', function(e) {
+                if (e.target.id === 'cartOverlay') {
+                    e.target.classList.add('hidden');
+                }
+                if (e.target.id === 'loginModal') {
+                    e.target.classList.add('hidden');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
