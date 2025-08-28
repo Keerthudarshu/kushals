@@ -15,6 +15,7 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import { getCurrentUser } from "@/lib/auth";
 import CartSidebar from "@/components/cart-sidebar";
+import { CartItem, WishlistItem, Product } from "@shared/schema";
 
 const Header = () => {
   const [location] = useLocation();
@@ -22,12 +23,12 @@ const Header = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const currentUser = getCurrentUser();
 
-  const { data: cartItems = [] } = useQuery({
+  const { data: cartItems = [] } = useQuery<(CartItem & { product: Product })[]>({
     queryKey: ["/api/cart", currentUser?.id],
     enabled: !!currentUser,
   });
 
-  const { data: wishlistItems = [] } = useQuery({
+  const { data: wishlistItems = [] } = useQuery<(WishlistItem & { product: Product })[]>({
     queryKey: ["/api/wishlist", currentUser?.id],
     enabled: !!currentUser,
   });
@@ -68,8 +69,12 @@ const Header = () => {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-8">
-              <Link href="/" className="text-2xl font-bold font-serif text-primary" data-testid="link-home">
-                Kushal's
+              <Link href="/" className="flex items-center" data-testid="link-home">
+                <img 
+                  src="/attached_assets/logo_4_290x_1756380876668.png" 
+                  alt="Kushals" 
+                  className="h-8"
+                />
               </Link>
               <nav className="hidden md:flex space-x-6">
                 <Link href="/" className={`text-foreground hover:text-primary transition-colors ${location === "/" ? "text-primary" : ""}`} data-testid="nav-home">

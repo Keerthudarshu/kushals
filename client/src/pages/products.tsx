@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Search, Filter, SlidersHorizontal } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import ProductCard from "@/components/product-card";
+import { Product } from "@shared/schema";
 
 const Products = () => {
   const [location] = useLocation();
@@ -17,12 +18,21 @@ const Products = () => {
   const [selectedCollection, setSelectedCollection] = useState(searchParams.get('collection') || '');
   const [sortBy, setSortBy] = useState('name');
 
-  const { data: products = [], isLoading } = useQuery({
-    queryKey: ["/api/products", { 
-      category: selectedCategory, 
-      collection: selectedCollection, 
-      search: searchQuery 
-    }],
+  const { data: products = [], isLoading } = useQuery<Product[]>({
+    queryKey: ["/api/products"],
+    select: (data: Product[]) => {
+      let filtered = data;
+      if (selectedCategory) filtered = filtered.filter(p => p.category === selectedCategory);
+      if (selectedCollection) filtered = filtered.filter(p => p.collection === selectedCollection);
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase();
+        filtered = filtered.filter(p => 
+          p.name.toLowerCase().includes(query) || 
+          p.description.toLowerCase().includes(query)
+        );
+      }
+      return filtered;
+    },
   });
 
   useEffect(() => {

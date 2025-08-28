@@ -9,6 +9,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { getCurrentUser } from "@/lib/auth";
 import { useToast } from "@/hooks/use-toast";
+import { Product, CartItem, WishlistItem } from "@shared/schema";
 
 const ProductDetail = () => {
   const [, params] = useRoute("/products/:id");
@@ -18,13 +19,14 @@ const ProductDetail = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
 
-  const { data: product, isLoading } = useQuery({
+  const { data: product, isLoading } = useQuery<Product>({
     queryKey: ["/api/products", params?.id],
     enabled: !!params?.id,
   });
 
-  const { data: relatedProducts = [] } = useQuery({
-    queryKey: ["/api/products", { category: product?.category }],
+  const { data: relatedProducts = [] } = useQuery<Product[]>({
+    queryKey: ["/api/products"],
+    select: (data: Product[]) => data.filter(p => p.category === product?.category && p.id !== product?.id).slice(0, 4),
     enabled: !!product?.category,
   });
 

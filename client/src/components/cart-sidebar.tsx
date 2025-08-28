@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { getCurrentUser } from "@/lib/auth";
 import { useToast } from "@/hooks/use-toast";
+import { CartItem, Product } from "@shared/schema";
 
 interface CartSidebarProps {
   isOpen: boolean;
@@ -16,7 +17,7 @@ const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
   const queryClient = useQueryClient();
   const currentUser = getCurrentUser();
 
-  const { data: cartItems = [], isLoading } = useQuery({
+  const { data: cartItems = [], isLoading } = useQuery<(CartItem & { product: Product })[]>({
     queryKey: ["/api/cart", currentUser?.id],
     enabled: !!currentUser && isOpen,
   });

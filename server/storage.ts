@@ -398,6 +398,7 @@ export class MemStorage implements IStorage {
       ...insertUser,
       id,
       password: hashedPassword,
+      phone: insertUser.phone ?? null,
       createdAt: new Date(),
     };
     this.users.set(id, user);
@@ -443,6 +444,11 @@ export class MemStorage implements IStorage {
     const product: Product = {
       ...insertProduct,
       id,
+      weight: insertProduct.weight ?? null,
+      rating: insertProduct.rating ?? null,
+      reviews: insertProduct.reviews ?? null,
+      inStock: insertProduct.inStock ?? null,
+      hallmark: insertProduct.hallmark ?? null,
       createdAt: new Date(),
     };
     this.products.set(id, product);
@@ -473,6 +479,8 @@ export class MemStorage implements IStorage {
     const item: CartItem = {
       ...insertItem,
       id,
+      size: insertItem.size ?? null,
+      quantity: insertItem.quantity ?? 1,
       createdAt: new Date(),
     };
     this.cartItems.set(id, item);
@@ -540,6 +548,7 @@ export class MemStorage implements IStorage {
     const order: Order = {
       ...insertOrder,
       id,
+      status: insertOrder.status ?? "pending",
       createdAt: new Date(),
     };
     this.orders.set(id, order);

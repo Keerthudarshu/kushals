@@ -1,159 +1,214 @@
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
 import ProductCard from "@/components/product-card";
-import { Users, Tag, RotateCcw, Smartphone } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Product } from "@shared/schema";
 
 const Home = () => {
-  const { data: featuredProducts = [], isLoading } = useQuery({
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const { data: featuredProducts = [], isLoading } = useQuery<Product[]>({
     queryKey: ["/api/products/featured"],
   });
 
-  const categories = [
+  const heroSlides = [
     {
-      name: "Necklaces",
-      image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-      href: "/products?category=necklaces"
+      image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600",
+      title: "Jewellery For Catch-ups,",
+      subtitle: "Your Way,",
+      highlight: "Everyday",
+      buttonText: "DISCOVER",
+      buttonLink: "/products"
     },
     {
-      name: "Earrings", 
-      image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-      href: "/products?category=earrings"
+      image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600",
+      title: "Elegant Silver",
+      subtitle: "Collections,",
+      highlight: "Premium",
+      buttonText: "EXPLORE",
+      buttonLink: "/products?collection=sterling-silver"
     },
     {
-      name: "Bangles",
-      image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", 
-      href: "/products?category=bangles"
-    },
-    {
-      name: "Finger Rings",
-      image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-      href: "/products?category=rings"
+      image: "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600",
+      title: "Traditional Kundan",
+      subtitle: "Jewelry,",
+      highlight: "Timeless",
+      buttonText: "SHOP NOW",
+      buttonLink: "/products?collection=kundan"
     }
   ];
 
   const collections = [
     {
-      name: "Antique Collections",
-      description: "Time-worn, lustrous elegance",
-      image: "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
-      href: "/products?collection=antique"
+      name: "Everyday Elevated",
+      description: "Transform Your Daily Looks",
+      image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
+      href: "/products?collection=trendy"
     },
     {
       name: "92.5 Sterling Silver", 
       description: "Ultimate luxury and style",
-      image: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+      image: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
       href: "/products?collection=sterling-silver"
     },
     {
-      name: "Kundan Jewellery",
-      description: "Traditional, opulent gemstone setting", 
-      image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+      name: "Bridal Trousseau",
+      description: "Celebrate New Beginnings In Style", 
+      image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
       href: "/products?collection=kundan"
     }
   ];
 
+  // Auto-advance slides
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [heroSlides.length]);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+  };
+
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative h-96 md:h-[500px] overflow-hidden">
-        <div className="absolute inset-0 hero-gradient flex items-center justify-center">
-          <div className="container mx-auto px-4 text-center text-primary-foreground">
-            <h2 className="text-4xl md:text-6xl font-bold font-serif mb-4" data-testid="text-hero-title">
-              Elevated Everyday
-            </h2>
-            <p className="text-lg md:text-xl mb-8 max-w-2xl mx-auto" data-testid="text-hero-subtitle">
-              Transform Your Daily Looks with Premium Sterling Silver Jewelry
-            </p>
-            <Link href="/products">
-              <Button className="bg-background text-primary px-8 py-3 rounded-lg font-semibold hover:bg-secondary transition-colors" data-testid="button-explore-collection">
-                Explore Collection
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Indicators */}
-      <section className="py-8 bg-muted">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="trust-badge rounded-lg p-6 text-center" data-testid="trust-badge-customers">
-              <div className="text-3xl text-primary mb-3">
-                <Users className="w-8 h-8 mx-auto" />
-              </div>
-              <h3 className="font-bold text-lg mb-2">20 Lakh+ Happy Customers</h3>
-              <p className="text-muted-foreground text-sm">We're India's largest fashion & silver jewelry brand</p>
-            </div>
-            <div className="trust-badge rounded-lg p-6 text-center" data-testid="trust-badge-hallmark">
-              <div className="text-3xl text-primary mb-3">
-                <Tag className="w-8 h-8 mx-auto" />
-              </div>
-              <h3 className="font-bold text-lg mb-2">BIS Hallmark Certified</h3>
-              <p className="text-muted-foreground text-sm">Trust in the purity of our 92.5 Silver jewelry</p>
-            </div>
-            <div className="trust-badge rounded-lg p-6 text-center" data-testid="trust-badge-returns">
-              <div className="text-3xl text-primary mb-3">
-                <RotateCcw className="w-8 h-8 mx-auto" />
-              </div>
-              <h3 className="font-bold text-lg mb-2">15 Day Free Returns</h3>
-              <p className="text-muted-foreground text-sm">Shop confidently with hassle-free returns</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Category Showcase */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold font-serif text-center mb-12" data-testid="text-categories-title">
-            Shop by Category
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {categories.map((category) => (
-              <Link key={category.name} href={category.href}>
-                <div className="category-card rounded-lg overflow-hidden cursor-pointer" data-testid={`category-card-${category.name.toLowerCase().replace(/\s+/g, '-')}`}>
-                  <img 
-                    src={category.image} 
-                    alt={`${category.name} Collection`} 
-                    className="w-full h-48 object-cover"
-                  />
-                  <div className="p-4 bg-card">
-                    <h3 className="font-semibold text-center">{category.name}</h3>
+      {/* Hero Section with Image Slider */}
+      <section className="relative h-[500px] md:h-[600px] overflow-hidden">
+        <div className="relative w-full h-full">
+          {heroSlides.map((slide, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ${
+                index === currentSlide ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <img
+                src={slide.image}
+                alt={`Hero slide ${index + 1}`}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-black bg-opacity-30" />
+              <div className="absolute inset-0 flex items-center">
+                <div className="container mx-auto px-4">
+                  <div className="max-w-2xl text-white">
+                    <h1 className="text-4xl md:text-6xl font-light mb-2" data-testid="text-hero-title">
+                      {slide.title}
+                    </h1>
+                    <h2 className="text-4xl md:text-6xl font-light mb-2" data-testid="text-hero-subtitle">
+                      {slide.subtitle}
+                    </h2>
+                    <h3 className="text-4xl md:text-6xl font-light text-red-400 mb-8" data-testid="text-hero-highlight">
+                      <em>{slide.highlight}</em>
+                    </h3>
+                    <Link href={slide.buttonLink}>
+                      <Button className="bg-white text-black px-8 py-3 rounded-sm font-semibold hover:bg-gray-100 transition-colors" data-testid="button-hero-cta">
+                        {slide.buttonText}
+                      </Button>
+                    </Link>
                   </div>
                 </div>
-              </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+        
+        {/* Slide Navigation */}
+        <button
+          onClick={prevSlide}
+          className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white bg-black bg-opacity-20 hover:bg-opacity-40 rounded-full p-2 transition-all"
+          data-testid="button-slide-prev"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button
+          onClick={nextSlide}
+          className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white bg-black bg-opacity-20 hover:bg-opacity-40 rounded-full p-2 transition-all"
+          data-testid="button-slide-next"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
+        
+        {/* Slide Indicators */}
+        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-2">
+          {heroSlides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`w-3 h-3 rounded-full transition-all ${
+                index === currentSlide ? 'bg-white' : 'bg-white bg-opacity-50'
+              }`}
+              data-testid={`slide-indicator-${index}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Navigation Categories */}
+      <section className="py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {['Occasions', 'Design', 'Products', 'For You'].map((category) => (
+              <div key={category} className="text-center">
+                <h3 className="text-lg font-semibold text-gray-600 mb-4">{category}</h3>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Collection Highlights */}
-      <section className="py-16 bg-muted">
+      <section className="py-16">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold font-serif text-center mb-12" data-testid="text-collections-title">
-            Featured Collections
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {collections.map((collection) => (
-              <div key={collection.name} className="bg-card rounded-lg overflow-hidden" data-testid={`collection-card-${collection.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}>
+              <div key={collection.name} className="relative group overflow-hidden rounded-lg" data-testid={`collection-card-${collection.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}>
                 <img 
                   src={collection.image} 
                   alt={collection.name} 
-                  className="w-full h-48 object-cover"
+                  className="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-2">{collection.name}</h3>
-                  <p className="text-muted-foreground mb-4">{collection.description}</p>
+                <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-6">
+                  <h3 className="text-white text-2xl font-bold mb-2">{collection.name}</h3>
+                  <p className="text-white text-sm mb-4">{collection.description}</p>
                   <Link href={collection.href}>
-                    <Button variant="link" className="text-primary font-semibold p-0 hover:underline" data-testid={`button-explore-${collection.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}>
-                      Explore →
+                    <Button className="bg-white text-black px-6 py-2 rounded-sm font-semibold hover:bg-gray-100 transition-colors" data-testid={`button-explore-${collection.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}>
+                      Explore
                     </Button>
                   </Link>
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 100 Stores Section */}
+      <section className="py-16 bg-gray-100">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row items-center">
+            <div className="md:w-1/2 mb-8 md:mb-0">
+              <h2 className="text-6xl md:text-8xl font-bold text-black mb-2" data-testid="text-stores-count">
+                100
+                <span className="text-lg md:text-xl font-normal block mt-2">
+                  STORES<br />ACROSS INDIA
+                </span>
+              </h2>
+            </div>
+            <div className="md:w-1/2">
+              <img 
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                alt="Kushals Store" 
+                className="w-full h-64 md:h-80 object-cover rounded-lg"
+                data-testid="img-store"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -197,26 +252,6 @@ const Home = () => {
                 View All Products
               </Button>
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* App Promotion */}
-      <section className="py-16 hero-gradient">
-        <div className="container mx-auto px-4 text-center text-primary-foreground">
-          <h2 className="text-3xl font-bold font-serif mb-4" data-testid="text-app-title">Download Kushal's App</h2>
-          <p className="text-lg mb-8 max-w-2xl mx-auto" data-testid="text-app-subtitle">
-            Get exclusive app-only offers and shop your favorite jewelry on the go
-          </p>
-          <div className="flex justify-center space-x-4">
-            <Button className="bg-background text-foreground px-6 py-3 rounded-lg font-semibold hover:bg-secondary transition-colors flex items-center" data-testid="button-google-play">
-              <Smartphone className="w-5 h-5 mr-2" />
-              Google Play
-            </Button>
-            <Button className="bg-background text-foreground px-6 py-3 rounded-lg font-semibold hover:bg-secondary transition-colors flex items-center" data-testid="button-app-store">
-              <Smartphone className="w-5 h-5 mr-2" />
-              App Store
-            </Button>
           </div>
         </div>
       </section>
